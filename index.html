@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD con LocalStorage</title>
+</head>
+<body>
+  <h1>CRUD con LocalStorage</h1>
+
+  <div>
+    <input type="text" id="input-crear" placeholder="Nuevo elemento">
+    <button id="btn-crear" type="button">Crear</button>
+    <button id="btn-leer" type="button">Leer</button>
+  </div>
+
+  <div>
+    <input type="text" id="input-viejo" placeholder="Elemento actual (old)">
+    <input type="text" id="input-nuevo" placeholder="Valor nuevo (new)">
+    <button id="btn-actualizar" type="button">Actualizar</button>
+  </div>
+
+  <div>
+    <input type="text" id="input-borrar" placeholder="Elemento a borrar">
+    <button id="btn-borrar" type="button">Borrar</button>
+  </div>
+
+  <h2>Elementos guardados:</h2>
+  <ul id="lista-dom"></ul>
+
+  <script src="main.js"></script>
+  <script>
+    const inputCrear = document.getElementById('input-crear');
+    const inputViejo = document.getElementById('input-viejo');
+    const inputNuevo = document.getElementById('input-nuevo');
+    const inputBorrar = document.getElementById('input-borrar');
+
+    document.getElementById('btn-crear').addEventListener('click', () => {
+      const valor = inputCrear.value.trim();
+      if (!valor) return alert('Escribe un texto para crear.');
+      create(valor);
+      inputCrear.value = '';
+    });
+
+    document.getElementById('btn-leer').addEventListener('click', () => {
+      read();
+    });
+
+    document.getElementById('btn-actualizar').addEventListener('click', () => {
+      const oldStr = inputViejo.value.trim();
+      const newStr = inputNuevo.value.trim();
+      if (!oldStr || !newStr) return alert('Completa el valor actual y el nuevo.');
+      update(oldStr, newStr);
+      inputViejo.value = '';
+      inputNuevo.value = '';
+    });
+
+    document.getElementById('btn-borrar').addEventListener('click', () => {
+      const valor = inputBorrar.value.trim();
+      if (!valor) return alert('Escribe el elemento a borrar.');
+      deleteItem(valor);
+      inputBorrar.value = '';
+    });
+
+    // Carga inicial al abrir la página
+    read();
+  </script>
+</body>
+</html>
