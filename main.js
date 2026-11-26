@@ -1,10 +1,10 @@
 const searchItemInput = document.getElementById("search-item");
 const updateItemInput = document.getElementById("update-item");
 
-const searchButton = document.getElementById("search");
-const addButton = document.getElementById("add");
-const updateButton = document.getElementById("update");
-const deleteButton = document.getElementById("delete");
+const searchButton = document.getElementById("Buscar");
+const addButton = document.getElementById("Agregar");
+const updateButton = document.getElementById("Actualizar");
+const deleteButton = document.getElementById("Eliminar");
 
 const itemList = document.getElementById("item-list");
 
@@ -13,17 +13,16 @@ class ItemManager {
     this.items = [];
   }
 
-  // Retrieve items from local storage and update the internal items array
   getFromLocal() {
     this.items = JSON.parse(localStorage.getItem("items")) || [];
   }
 
-  // Save the current items array to local storage
+
   saveToLocal(items) {
     localStorage.setItem("items", JSON.stringify(items));
   }
 
-  // Search for an item in the internal items array and update the UI accordingly
+  
   search(item) {
     let found = this.items.includes(item);
 
@@ -41,7 +40,7 @@ class ItemManager {
       addButton.disabled = true;
       addButton.className = styles + " border-gray-500";
     } else {
-      // Item not found, disable update and delete actions
+      
       updateItemInput.value = "";
       updateItemInput.disabled = true;
 
@@ -58,7 +57,7 @@ class ItemManager {
     return found;
   }
 
-  // Create a new item and save it to local storage
+  
   create() {
     this.getFromLocal();
 
@@ -68,7 +67,7 @@ class ItemManager {
     this.saveToLocal(this.items);
   }
 
-  // Read all items from local storage and update the UI
+  
   read() {
     itemList.innerHTML = "";
 
@@ -80,7 +79,7 @@ class ItemManager {
     });
   }
 
-  // Update an existing item and save the changes to local storage
+  
   update() {
     this.getFromLocal();
 
@@ -93,7 +92,7 @@ class ItemManager {
     this.saveToLocal(this.items);
   }
 
-  // Delete an item from the internal items array and update local storage
+  
   delete() {
     this.getFromLocal();
 
@@ -105,10 +104,10 @@ class ItemManager {
   }
 }
 
-// Initialize the item manager
+
 const itemManager = new ItemManager();
 
-// Set up event listeners for the search, add, update, and delete buttons
+
 
 searchButton.addEventListener("click", () => {
   itemManager.search(searchItemInput.value);
