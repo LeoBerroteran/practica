@@ -1,68 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>CRUD con LocalStorage</title>
-</head>
-<body>
-  <h1>CRUD con LocalStorage</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="p-4 flex gap-2 w-full">
+    <div>
+      <h2 class="mb-2">Control</h2>
+      <div class="flex gap-4">
+        <label for="item">Item:</label>
+        <input
+          type="text"
+          id="search-item"
+          class="border"
+          placeholder="Escribir item..." />
+      </div>
+      <p class="text-sm text-gray-500">
+      </p>
 
-  <div>
-    <input type="text" id="input-crear" placeholder="Nuevo elemento">
-    <button id="btn-crear" type="button">Crear</button>
-    <button id="btn-leer" type="button">Leer</button>
-  </div>
+      <div class="flex gap-4 mt-4">
+        <label for="update-item">Actualizar:</label>
+        <input
+          type="text"
+          id="update-item"
+          class="border"
+          placeholder="Actualizar item..."
+          disabled />
+      </div>
 
-  <div>
-    <input type="text" id="input-viejo" placeholder="Elemento actual (old)">
-    <input type="text" id="input-nuevo" placeholder="Valor nuevo (new)">
-    <button id="btn-actualizar" type="button">Actualizar</button>
-  </div>
+      <div class="flex gap-2">
+        <button id="search" class="mt-4 border px-2 py-1">Buscar</button>
+        <button id="add" class="mt-4 border px-2 py-1" disabled>Agregar</button>
+        <button id="update" class="mt-4 border px-2 py-1" disabled>
+          Actualizar
+        </button>
+        <button id="delete" class="mt-4 border px-2 py-1" disabled>
+          Eliminar
+        </button>
+      </div>
+    </div>
 
-  <div>
-    <input type="text" id="input-borrar" placeholder="Elemento a borrar">
-    <button id="btn-borrar" type="button">Borrar</button>
-  </div>
+    <div class="ml-4 w-full">
+      <h2 class="mb-2">Items</h2>
+      <ul id="item-list" class="w-full border p-2"></ul>
+    </div>
 
-  <h2>Elementos guardados:</h2>
-  <ul id="lista-dom"></ul>
-
-  <script src="main.js"></script>
-  <script>
-    const inputCrear = document.getElementById('input-crear');
-    const inputViejo = document.getElementById('input-viejo');
-    const inputNuevo = document.getElementById('input-nuevo');
-    const inputBorrar = document.getElementById('input-borrar');
-
-    document.getElementById('btn-crear').addEventListener('click', () => {
-      const valor = inputCrear.value.trim();
-      if (!valor) return alert('Escribe un texto para crear.');
-      create(valor);
-      inputCrear.value = '';
-    });
-
-    document.getElementById('btn-leer').addEventListener('click', () => {
-      read();
-    });
-
-    document.getElementById('btn-actualizar').addEventListener('click', () => {
-      const oldStr = inputViejo.value.trim();
-      const newStr = inputNuevo.value.trim();
-      if (!oldStr || !newStr) return alert('Completa el valor actual y el nuevo.');
-      update(oldStr, newStr);
-      inputViejo.value = '';
-      inputNuevo.value = '';
-    });
-
-    document.getElementById('btn-borrar').addEventListener('click', () => {
-      const valor = inputBorrar.value.trim();
-      if (!valor) return alert('Escribe el elemento a borrar.');
-      deleteItem(valor);
-      inputBorrar.value = '';
-    });
-
-    // Carga inicial al abrir la página
-    read();
-  </script>
-</body>
+    <script src="main.js"></script>
+  </body>
+</html>
 </html>

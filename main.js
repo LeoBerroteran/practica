@@ -1,47 +1,132 @@
-const STORAGE_KEY = 'mi_lista_datos';
-const obtenerDatos = () => JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-const guardarDatos = (array) => localStorage.setItem(STORAGE_KEY, JSON.stringify(array));
+const searchItemInput = document.getElementById("search-item");
+const updateItemInput = document.getElementById("update-item");
 
-function create(nuevoElemento) {
-  if (typeof nuevoElemento !== 'string' || !nuevoElemento.trim()) return;
-  const datos = obtenerDatos();
-  datos.push(nuevoElemento.trim());
-  guardarDatos(datos);
-  read();
-}
+const searchButton = document.getElementById("search");
+const addButton = document.getElementById("add");
+const updateButton = document.getElementById("update");
+const deleteButton = document.getElementById("delete");
 
-function read() {
-  const contenedor = document.getElementById('lista-dom');
-  if (!contenedor) return;
-  const datos = obtenerDatos();
-  contenedor.innerHTML = '';
-  datos.forEach((item) => {
-    const li = document.createElement('li');
-    li.textContent = item;
-    contenedor.appendChild(li);
-  });
-}
+const itemList = document.getElementById("item-list");
 
-function update(oldStr, newStr) {
-  const datos = obtenerDatos();
-  const indice = datos.indexOf(oldStr);
-  if (indice !== -1) {
-    datos[indice] = newStr;
-    guardarDatos(datos);
-    read();
-  } else {
-    alert(`Error: El elemento "${oldStr}" no se encontró.`);
+class ItemManager {
+  constructor() {
+    this.items = [];
+  }
+
+  // Retrieve items from local storage and update the internal items array
+  getFromLocal() {
+    this.items = JSON.parse(localStorage.getItem("items")) || [];
+  }
+
+  // Save the current items array to local storage
+  saveToLocal(items) {
+    localStorage.setItem("items", JSON.stringify(items));
+  }
+
+  // Search for an item in the internal items array and update the UI accordingly
+  search(item) {
+    let found = this.items.includes(item);
+
+    let styles = `mt-4 border px-2 py-1`;
+    if (found) {
+      updateItemInput.value = item;
+      updateItemInput.disabled = false;
+
+      updateButton.disabled = false;
+      updateButton.className = styles + " border-green-500";
+
+      deleteButton.disabled = false;
+      deleteButton.className = styles + " border-green-500";
+
+      addButton.disabled = true;
+      addButton.className = styles + " border-gray-500";
+    } else {
+      // Item not found, disable update and delete actions
+      updateItemInput.value = "";
+      updateItemInput.disabled = true;
+
+      updateButton.disabled = true;
+      updateButton.className = styles + " border-gray-500";
+
+      deleteButton.disabled = true;
+      deleteButton.className = styles + " border-gray-500";
+
+      addButton.disabled = false;
+      addButton.className = styles + " border-green-500";
+    }
+
+    return found;
+  }
+
+  // Create a new item and save it to local storage
+  create() {
+    this.getFromLocal();
+
+    let item = searchItemInput.value;
+
+    this.items.push(item);
+    this.saveToLocal(this.items);
+  }
+
+  // Read all items from local storage and update the UI
+  read() {
+    itemList.innerHTML = "";
+
+    this.getFromLocal();
+    this.items.forEach((item) => {
+      let li = document.createElement("li");
+      li.textContent = item;
+      itemList.appendChild(li);
+    });
+  }
+
+  // Update an existing item and save the changes to local storage
+  update() {
+    this.getFromLocal();
+
+    let item = searchItemInput.value;
+    let updatedItem = updateItemInput.value;
+
+    this.items = this.items.filter((i) => i !== item);
+    this.items.push(updatedItem);
+
+    this.saveToLocal(this.items);
+  }
+
+  // Delete an item from the internal items array and update local storage
+  delete() {
+    this.getFromLocal();
+
+    let item = searchItemInput.value;
+    this.items = this.items.filter((i) => i !== item);
+    console.log(this.items);
+
+    this.saveToLocal(this.items);
   }
 }
 
-function deleteItem(elementoAEliminar) {
-  const datos = obtenerDatos();
-  const indice = datos.indexOf(elementoAEliminar);
-  if (indice !== -1) {
-    datos.splice(indice, 1);
-    guardarDatos(datos);
-    read();
-  } else {
-    alert(`Error: El elemento "${elementoAEliminar}" no se encontró para eliminar.`);
-  }
-}
+// Initialize the item manager
+const itemManager = new ItemManager();
+
+// Set up event listeners for the search, add, update, and delete buttons
+
+searchButton.addEventListener("click", () => {
+  itemManager.search(searchItemInput.value);
+});
+
+addButton.addEventListener("click", () => {
+  itemManager.create();
+  itemManager.read();
+});
+
+updateButton.addEventListener("click", () => {
+  itemManager.update();
+  itemManager.read();
+});
+
+deleteButton.addEventListener("click", () => {
+  itemManager.delete();
+  itemManager.read();
+});
+
+itemManager.read();
